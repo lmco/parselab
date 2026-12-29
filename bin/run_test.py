@@ -102,7 +102,7 @@ generated test"
     log.info("Validating target testcase directory")
     if not directory_parser.verify_testcase(args.testcase):
         err_msg = "The target testcase does not exist in the protocol directory (%s) or it is not configured \
-properly.  Use the generate_testcase.py script to create a testcase to run aginst" % (protocol_dirpath)
+properly.  Use the generate_testcase.py script to create a testcase to run against" % (protocol_dirpath)
         log.error(err_msg)
         raise Exception(err_msg)
 
@@ -130,7 +130,7 @@ properly.  Use the generate_testcase.py script to create a testcase to run agins
                                                 is_stateful=directory_parser.is_stateful())
 
     # Run the executable test for the requested testcase
-    log.info("Running exectuable test for requested testcase (%s)" % (args.testcase))
+    log.info("Running executable test for requested testcase (%s)" % (args.testcase))
     generator.run_test_from_testcase(args.testcase, args.protocol)
 
 if __name__ == '__main__':

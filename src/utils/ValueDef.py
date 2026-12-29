@@ -94,7 +94,7 @@ value for field." % self.line_num
         return generated_value
 
     def generate_invalid_value(self):
-        ''' Generate an invalid tangible value for this value defintion '''
+        ''' Generate an invalid tangible value for this value definition '''
         if self.dtype is None:
             err_msg = "ValueDef::generate_invalid_value() - Unexpected: ValueDef (%s) does not have a \
 DType associated to it." % str(self)
