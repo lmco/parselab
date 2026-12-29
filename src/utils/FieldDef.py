@@ -116,14 +116,14 @@ dependency.\n\t%s" % self.print_error(True)
         ''' Determine if this FieldDef can generate an invalid instance given its properties '''
         if self.strict:
             return False
-        # if there isn't a value, use the dtype to determne if its possible
+        # if there isn't a value, use the dtype to determine if it's possible
         if self.value_def.value is None:
             return self.dtype.can_generate_invalid_instance()
         # if there is a value, check the bounds of the value...
         return self.value_def.can_generate_invalid_instance()
 
     def generate_valid_value(self):
-        ''' Generate a value value for this field '''
+        ''' Generate a valid value for this field '''
         if self.value_def.value is not None:
             generated_value = self.value_def.generate_valid_value()
             generated_value.set_field(self)

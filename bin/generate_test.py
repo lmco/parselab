@@ -104,7 +104,7 @@ generated test"
     log.info("Validating target testcase directory")
     if not directory_parser.verify_testcase(args.testcase):
         err_msg = "The target testcase does not exist in the protocol directory (%s) or it is not configured \
-properly.  Use the generate_testcase.py script to create a testcase to run aginst" % (protocol_dirpath)
+properly.  Use the generate_testcase.py script to create a testcase to run against" % (protocol_dirpath)
         log.error(err_msg)
         raise Exception(err_msg)
 

@@ -103,7 +103,7 @@ def generate_test(log, directory_parser, testcase_path, generator, protocol_dirp
     log.info("Validating target testcase directory")
     if not directory_parser.verify_testcase(testcase_path):
         err_msg = "The target testcase does not exist in the protocol directory (%s) or it is not configured \
-properly.  Use the generate_testcase.py script to create a testcase to run aginst" % (protocol_dirpath)
+properly.  Use the generate_testcase.py script to create a testcase to run against" % (protocol_dirpath)
         log.error(err_msg)
         raise FileNotFoundError(err_msg)
 
@@ -126,7 +126,7 @@ test files!"
 def run_test(log, generator, protocol_dirpath, testcase_dirpath):
     ''' Build and run the test at the requested testcase '''
     # Run the executable test for the requested testcase
-    log.info("Running exectuable test for requested testcase (%s)" % (testcase_dirpath))
+    log.info("Running executable test for requested testcase (%s)" % (testcase_dirpath))
     generator.run_test_from_testcase(testcase_dirpath, protocol_dirpath)
 
 

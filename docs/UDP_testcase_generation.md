@@ -46,7 +46,7 @@ For this document, we are going to use the UDP protocol specification that we cr
 }
 ```
 
-To leveage the Testcase Generator, we will use the `bin/generate_testcase.py` driver script.
+To leverage the Testcase Generator, we will use the `bin/generate_testcase.py` driver script.
 To use `generate_testcase.py` we will need to pass it a few required arguments: 
 
 * `--protocol`
@@ -64,7 +64,7 @@ To achieve this, we need to pass in a set of specific arguments to the driver sc
     * `--name valid_docs_test_1`
         - This creates a name for the testcase that you are going to generate; this can be anything except the name of an existing testcase
     * `--one_per`
-        - This requests that the driver generate just one message instance for each message type defined in the protocol specification.  Since our protocol specifcation only defines a single message type, we know what that one instance is going to be
+        - This requests that the driver generate just one message instance for each message type defined in the protocol specification.  Since our protocol specification only defines a single message type, we know what that one instance is going to be
     * `--valid`
         - This requests that the driver generate a valid instance of all the messages that it will build
 
@@ -73,14 +73,14 @@ To achieve this, we need to pass in a set of specific arguments to the driver sc
 # Go to the bin directory of the parseLab cloned repo
 cd ${PARSELAB_TOP}/bin
 
-# Run the generate_tescase.py driver as follows:
+# Run the generate_testcase.py driver as follows:
 ./generate_testcase.py --protocol ../protocols/udp \
                        --name valid_docs_test_1 \
                        --one_per \
                        --valid
 ```
 
-After running the commands, a new directory (`../protocols/udp/testcases/valid_docs_test_1` will be formed.
+After running the commands, a new directory (`../protocols/udp/testcases/valid_docs_test_1`) will be formed.
 Inside this new directory will be the following files:
 
 ```bash
@@ -127,12 +127,12 @@ To do this, we will use the `generate_testcase.py` driver script again, but pass
 The arguments we will use are as follows:
 
     * `--protocol ../protocols/udp`
-        - Target the protocol specificaiton found in the UDP directory
+        - Target the protocol specification found in the UDP directory
     * `--name invalid_docs_test_1`
         - Create a testcase with the name `invalid_docs_test_1`
     * `--msg_count 15`
-        - Generate 15 different messages.  It is important to note that if there are multiple message types defined in the protocol specificatoin, this will arbitrarily pick 15 random message types to generate messages for.  In our case, we only have the one type, so all 15 will be of our one type
-    * `invalid`
+        - Generate 15 different messages.  It is important to note that if there are multiple message types defined in the protocol specification, this will arbitrarily pick 15 random message types to generate messages for.  In our case, we only have the one type, so all 15 will be of our one type
+    * `--invalid`
         - This requests that the driver attempt to generate all messages as invalid.  NOTE: it is not guaranteed that a message type has the ability to be invalid!
 
 ```bash
@@ -146,17 +146,17 @@ cd ${PARSELAB_TOP}/bin
                        --invalid
 ```
 
-After running the commands, a new directory (`../protocols/udp/testcases/valid_docs_test_1`) will be formed with the following contents:
+After running the commands, a new directory (`../protocols/udp/testcases/invalid_docs_test_1`) will be formed with the following contents:
 
 ```bash
 ls ../protocols/udp/testcases/invalid_docs_test_1
 > 0000_UDP_MESSAGE.bin  0001_UDP_MESSAGE.bin  0002_UDP_MESSAGE.bin  0003_UDP_MESSAGE.bin  0004_UDP_MESSAGE.bin  0005_UDP_MESSAGE.bin  0006_UDP_MESSAGE.bin  0007_UDP_MESSAGE.bin  0008_UDP_MESSAGE.bin  0009_UDP_MESSAGE.bin  0010_UDP_MESSAGE.bin  0011_UDP_MESSAGE.bin  0012_UDP_MESSAGE.bin  0013_UDP_MESSAGE.bin  0014_UDP_MESSAGE.bin  invalid_docs_test_1.xxd  results.txt
 ```
 
-The stucture of this testcase directory is the same as the one generated when we requested a valid testcase above.
+The structure of this testcase directory is the same as the one generated when we requested a valid testcase above.
 However, in this testcase, we can see that there are 15 messages - this is due to our `--msg_count 15` argument.
 
-### Invaild Testcase Processing
+### Invalid Testcase Processing
 
 Unlike the valid testcase above, the `results.txt` file has a little bit more information in it for an invalid testcase.
 Messages which were able to be generated with invalid values/structures will have a couple more descriptors per line:
@@ -191,7 +191,7 @@ There are multiple types of invalid modifiers:
 
 ## Some Fields and Messages Can Never Be Invalid
 
-Our goal is not to use this fuzzer to identify poorly formated data, but rather to identify seemingly valid data (aligns with protocol specification), but may have unintended consequences that would want to be noticed.
+Our goal is not to use this fuzzer to identify poorly formatted data, but rather to identify seemingly valid data (aligns with protocol specification), but may have unintended consequences that would want to be noticed.
 As a result, our testcase generator will always maintain the data type of the field, when creating a generated message's binary blob.
 Because of this, there is not always a way to generate an invalid value for a field that does not have a value constraint.
 
@@ -206,15 +206,15 @@ Since we maintain the correct size of all the fields when we generate data, cons
 }
 ```
 
-The provided field, `SRC_PORT` is an unsigned 16-bit integer, with no value constriants.
+The provided field, `SRC_PORT` is an unsigned 16-bit integer, with no value constraints.
 This means that *ANY* value, which is 16-bits long, can properly be defined by this field specification.
 Because of this, when you inspect the `results.txt` file from the invalid testcase, you may notice that there are only two fields (`LENGTH` and `DATA`) which are generated as invalid.
 
-This is because the `LENGTH` field has a value attribute (which gives the ability to find a value outside of the constrained set) and the `DATA` field is a list which means we are always cabale of either adding too many, or too little, elements to the list.
+This is because the `LENGTH` field has a value attribute (which gives the ability to find a value outside of the constrained set) and the `DATA` field is a list which means we are always capable of either adding too many, or too little, elements to the list.
 
 ### Invalid Messages
 
-Due to the impossiblity of generating an invalid field for certain field specifications, it also means that it can be impossible to generate an invalid message for certain message type specifications.
+Due to the impossibility of generating an invalid field for certain field specifications, it also means that it can be impossible to generate an invalid message for certain message type specifications.
 As our goal for this fuzzer is to maintain the syntactic correctness of a message definition while generating values, we also do not add or remove fields from a generated message, because then we believe that it can no longer be considered that message anymore.
 
 Imagine the following, fictional,  message specification:
@@ -239,8 +239,8 @@ Imagine the following, fictional,  message specification:
 }
 ```
 
-Observing the 3 fields, where none of them are array data types, or have any value constraints, we can see that none of these fields can produce an invlaid value instance.
-Since a message's validity is defined as the sum of the validity of each field (all fields valid = valid message; one field invalid = invalid message), we then can see that this message specifiation has no way of producing an invalid instance for it within our testcase.
+Observing the 3 fields, where none of them are array data types, or have any value constraints, we can see that none of these fields can produce an invalid value instance.
+Since a message's validity is defined as the sum of the validity of each field (all fields valid = valid message; one field invalid = invalid message), we then can see that this message specification has no way of producing an invalid instance for it within our testcase.
 
 ## Using the Generated Data
 

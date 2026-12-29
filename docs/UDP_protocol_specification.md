@@ -26,9 +26,9 @@ Since parseLab is a framework that can handle having multiple generator modules 
 
 We found it good to have this protocol directory nearby, so we leverage parselab/protocol to store all of our generated protocol directories.
 
-In our examples, we mostly will use the [Hammer library created by Special Cirumstances](https://github.com/UpstandingHackers/hammer).
+In our examples, we mostly will use the [Hammer library created by Special Circumstances](https://github.com/UpstandingHackers/hammer).
 Hammer is a parsing library for the C language, so all of the generated code for our examples using it will be written in C.
-Since we are using Hammer, this setup script will create the nessary file structure for parseLab to generate code for Hammer.
+Since we are using Hammer, this setup script will create the necessary file structure for parseLab to generate code for Hammer.
 
 ```bash
 # Change directory to get to the top of the parseLab repo
@@ -48,7 +48,7 @@ ls ../protocols/udp
 > hammer protocol.json
 ```
 
-In our case, we only want to talk abut the protocol.json right now.
+In our case, we only want to talk about the protocol.json right now.
 
 ## Writing a Protocol Specification file
 
@@ -69,7 +69,7 @@ In the case of UDP, there is only a single message type, so we will have a list 
 To begin, we will create a new object in the list and start defining the UDP message format.
 Every message type object will consist of at least two sub-objects: `name`, and `fields`.
 The `name` object is just the name of the message that you are describing (this would make a little more sense if there were more message types than just the one)
-The `fields` object is a list of all the fields that define the messaqge type you are describing.
+The `fields` object is a list of all the fields that define the message type you are describing.
 
 ```json
 {
@@ -130,7 +130,7 @@ First, we will look at the `value` attribute.
 
 The Value attribute is used for special constraints that limit the range of possible values to more than what is defined by the `type` attribute.
 As we discussed in the first section, the Length field of a UDP message is limited to values between 1 and 512.
-To define this constaint in parseLab, we can modify the `LENGTH` field's object to have a `value` attribute.
+To define this constraint in parseLab, we can modify the `LENGTH` field's object to have a `value` attribute.
 
 The `value` attribute that we are adding is for a range constraint.
 A range constraint is defined with an open parenthesis '(', followed by a comma separated pair of integers, followed by a closed parenthesis ')'.
@@ -169,8 +169,8 @@ The range constraint is always inclusive ranges, so since we are working with nu
 }
 ```
 
-We aren't done with the `LENGTH` field yet though; since the field is used as a dependee for the `DATA` field's array defintion, we need to add the `dependee` attribute also.
-This `dependee` attribute tells pareLab that the result found in this value is relevant for the parser generation of another field.
+We aren't done with the `LENGTH` field yet though; since the field is used as a dependee for the `DATA` field's array definition, we need to add the `dependee` attribute also.
+This `dependee` attribute tells parseLab that the result found in this value is relevant for the parser generation of another field.
 
 ```json
 {
@@ -206,10 +206,10 @@ This `dependee` attribute tells pareLab that the result found in this value is r
 }
 ```
 
-Since the `LENGTH` field is now defined such that it expects a reference, we can now add that reference to the `DATA` field that is dependant on the `LENGTH` value.
+Since the `LENGTH` field is now defined such that it expects a reference, we can now add that reference to the `DATA` field that is dependent on the `LENGTH` value.
 
 In parseLab, we can specify an array with either a reference to another field, or an unsigned integer value.
-In this case, we are using the reference option, but in another examples we wil explore the use of a constant integer.
+In this case, we are using the reference option, but in another example we will explore the use of a constant integer.
 
 To do this, we will modify the array definition of the `DATA` field's type by adding the name of the dependee field in the bounds of the array brackets:
 
@@ -247,7 +247,7 @@ To do this, we will modify the array definition of the `DATA` field's type by ad
 }
 ```
 
-With this final step, we are now done and our protocol spefication is ready to be processed for parser or message generation.
+With this final step, we are now done and our protocol specification is ready to be processed for parser or message generation.
 
 ## Testing the new protocol specification file
 
@@ -263,7 +263,7 @@ cd ${PARSELAB_REPO}/bin
 ./unit_tests.py --module hammer
 
 # Run the parser generator script
-./generate_parser --protocol ../protocols/udp --module hammer
+./generate_parser.py --protocol ../protocols/udp --module hammer
 ```
 
 If this was able to run without errors, then your protocol specification file was created properly!

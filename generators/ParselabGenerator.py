@@ -25,9 +25,9 @@ from src.ParselabLogger import ParselabLogger
 from src.utils import gen_util
 
 class ParselabGenerator:
-    '''This is the Abstract class which all parseLab generator modules are to derrive from.
+    '''This is the Abstract class which all parseLab generator modules are to derive from.
 
-    Adhering to the interface provided here will allow your generator module to leverage all of the capablities found
+    Adhering to the interface provided here will allow your generator module to leverage all of the capabilities found
     within parseLab.'''
 
     def __init__(self, protocol_dir=None, is_stateful=True, logger=None, debug_mode=False):
@@ -72,7 +72,7 @@ class ParselabGenerator:
 
     def run_test_from_testcase(self, testcase_dir, protocol_dir):
         ''' Attempt to execute the test found in the supplied testcase directory.
-        This is expected to return an integer representing the number of messaages
+        This is expected to return an integer representing the number of messages
         in the test which returned an unexpected value (ex: a valid message was
         blocked by the parser).  A successful test will return a value of 0 '''
         raise NotImplementedError()

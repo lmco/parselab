@@ -38,7 +38,7 @@ def parse_args():
     parser.add_argument('--list', action='store_true', help="List all of the currently available generators")
     parser.add_argument('--module', type=str, help='The parseLab generator module that will be used to generate the \
 parser')
-    parser.add_argument('--test', type=str, help='The name of the test that should be targetted during this run', \
+    parser.add_argument('--test', type=str, help='The name of the test that should be targeted during this run', \
         nargs='?', const='', default='')
     parser.add_argument('--clean', help='Run the clean function against all of the unit tests', action='store_true')
     parser.add_argument('--mute', help='Disable log generation', action='store_false')

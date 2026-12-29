@@ -4,7 +4,7 @@ In parseLab, there is the concept of "Testcase" generation and "Test" generation
 In this walk-through, we will work with "Test" generation, which leverages the output of "Testcase" generation.
 If you have not yet produced any testcase directories, please refer to the [guide for UDP](./UDP_testcase_generation.md) before continuing with this guide.
 
-Test generation logic comes from parseLab genrator modules, which are capable of producing the source code nessary for passing data into a supplied parser.
+Test generation logic comes from parseLab generator modules, which are capable of producing the source code necessary for passing data into a supplied parser.
 
 ## Setup
 
@@ -38,21 +38,21 @@ ls ../protocols/udp/hammer/out
                    --testcase ../protocols/udp/testcases/valid_docs_test_1
 ```
 
-Upon successul generation of the test code, the printed statment should depict that there were three files generated: `test.c`, `data.c`, and `data.h`.
+Upon successful generation of the test code, the printed statement should depict that there were three files generated: `test.c`, `data.c`, and `data.h`.
 These three files are what the Hammer parseLab module generator uses to contain all the necessary logic and data for the test.
 
 These files are generated because the `generate_test.py` driver will reach out to a loaded parseLab generator module and run a few interface calls that the generator modules are expected to have.
 Every parseLab generator module will have these interface functions for the drivers to leverage when loading them.
 
 The output will be different for every different parseLab module, but it is assumed that there will always be a tangible list of files that are needed to represent test code.
-Becuase this is a walk through on using parseLab rather than the Hammer generator module, we will not focus on the generated files or their contents, but it is important to note that they are C source files and headers.
+Because this is a walk through on using parseLab rather than the Hammer generator module, we will not focus on the generated files or their contents, but it is important to note that they are C source files and headers.
 
 
 ## Running the Test Code
 
 Now that there are some source code files, we can run the tests and observe the success/failure when we run the tests against our generated parser.
 
-Sometimes, the source code that is generated is executable, and running the tests is as simple as running them directlry; in the case of Hammer, the output is C source code.
+Sometimes, the source code that is generated is executable, and running the tests is as simple as running them directly; in the case of Hammer, the output is C source code.
 Since the Hammer parser library is written for C, before it can be ran, it must be compiled.
 As referenced before, the driver makes a call to the Hammer module's `run_test()` interface function, which is responsible for handling all the logic for getting that generated test code to run.
 For the sake of the Hammer module, that means it must first compile it, then execute it, all within the `run_test()` call.
@@ -64,7 +64,7 @@ Much like the test generator driver, we will need to pass in some arguments to p
 cd ${PARSELAB_TOP}/bin
 
 # Run the test runner driver
-./run_test --protocol ../protocols/udp \
+./run_test.py --protocol ../protocols/udp \
            --module hammer \
            --testcase ../protocols/udp/testcases/valid_docs_test_1
 
@@ -89,7 +89,7 @@ cd ${PARSELAB_TOP}/bin
                    --testcase ../protocols/udp/testcases/invalid_docs_test_1
 
 # Run the test runner driver
-./run_test --protocol ../protocols/udp \
+./run_test.py --protocol ../protocols/udp \
            --module hammer \
            --testcase ../protocols/udp/testcases/invalid_docs_test_1
 
